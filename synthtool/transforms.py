@@ -164,9 +164,9 @@ def move(
         elif source not in excludes:
             # copy individual file
             if merge is not None and canonical_destination.is_file():
-                _merge_file(source, canonical_destination, merge)
-            else:
                 shutil.copy2(source, canonical_destination)
+            else:
+                _merge_file(source, canonical_destination, merge)
             copied = True
 
     if not copied:
