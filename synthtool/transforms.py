@@ -108,26 +108,7 @@ def _copy_dir_to_existing_dir(
     if not excludes:
         excludes = []
     for root, _, files in os.walk(source):
-        for name in files:
-            rel_path = str(Path(root).relative_to(source))
-            dest_dir = destination / rel_path
-            dest_path = dest_dir / name
-            exclude = [
-                e
-                for e in excludes
-                if (
-                    Path(e) == _tracked_paths.relativize(root)
-                    or Path(e) == _tracked_paths.relativize(Path(root) / name)
-                )
-            ]
-            if not exclude:
-                os.makedirs(str(dest_dir), exist_ok=True)
-                source_path = Path(os.path.join(root, name))
-                if merge is not None and dest_path.is_file():
-                    _merge_file(source_path, dest_path, merge)
-                else:
-                    shutil.copy2(str(source_path), str(dest_path))
-                copied = True
+        pass
 
     return copied
 
